@@ -28,8 +28,12 @@ export const useAuthStore = create<AuthState>((set) => ({
     if (snapshot.exists()) {
       const data = snapshot.data()
       set({
-        onboardingCompleted: data.onboardingCompleted,
+        onboardingCompleted: Boolean(data.onboardingCompleted),
       })
+      return
     }
+
+    // If user doc doesn't exist yet, force onboarding flow.
+    set({ onboardingCompleted: false })
   },
 }))

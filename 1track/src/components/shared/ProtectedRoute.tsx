@@ -21,8 +21,9 @@ function ProtectedRoute({ children }: Props) {
     return <Navigate to="/" replace />
   }
 
+  // Treat unknown as not completed (until Firestore loads).
   // If onboarding not completed → force onboarding
-  if (onboardingCompleted === false && location.pathname !== "/onboarding") {
+  if (onboardingCompleted !== true && location.pathname !== "/onboarding") {
     return <Navigate to="/onboarding" replace />
   }
 
